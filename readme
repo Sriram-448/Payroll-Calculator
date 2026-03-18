@@ -1,0 +1,91 @@
+Employee Payroll Calculator
+Overview
+
+This project is a simple payroll system that calculates monthly salary for employees based on their type and deductions.
+
+It supports different employee types and applies tax rules and deductions to generate a final payslip.
+
+Features
+
+Supports 3 types of employees:
+
+FULL_TIME -> fixed monthly salary
+
+PART_TIME -> hourly rate * hours worked (max 120 hours)
+
+CONTRACTOR -> daily rate * days worked
+
+Applies tax using slab system:
+
+0% for first 1000
+
+10% for next 2000
+
+20% for next 2000
+
+30% above 5000
+
+Deductions:
+
+Health Insurance -> 150 (only for full-time)
+
+Retirement -> 5% of salary (optional)
+
+Union Dues -> 50 (optional)
+
+Project Structure
+
+Employee -> stores employee details
+
+PaySlip -> stores salary breakdown
+
+PayrollProcessor -> contains all calculation logic
+
+How It Works
+
+Step 1 -> Calculate gross salary
+Step 2 -> Apply tax based on slabs
+Step 3 -> Apply deductions
+Step 4 -> Calculate net salary
+
+Net Salary = Gross - Tax - Deductions
+
+Example
+
+FULL_TIME employee
+Salary = 60000
+Tax applied based on slabs
+Deductions applied if enabled
+Final net salary is calculated
+
+How to Run
+
+Open project in VS Code
+
+Open terminal
+
+Run command:
+
+python main.py
+
+Output
+
+The program prints:
+
+Employee details
+
+Gross salary
+
+Tax amount
+
+Deductions
+
+Net salary
+
+Notes
+
+Handles edge case -> part-time hours capped at 120
+
+Uses simple class-based design
+
+Easy to extend for future features
